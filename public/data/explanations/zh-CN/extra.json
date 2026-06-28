@@ -1,0 +1,115 @@
+{
+  "poolId": "extra-2024-sample",
+  "locale": "bilingual",
+  "generatedAt": "2026-06-27T00:00:00.000Z",
+  "explanations": [
+    {
+      "sourceQuestionId": "E4A01",
+      "reviewStatus": "reviewed",
+      "summaryZh": "Vector network analyzer 可以随频率显示复杂阻抗等网络参数。",
+      "whyCorrectZh": "VNA 测量幅度和相位，因此可以推导 complex impedance、S-parameters 等信息。",
+      "whyOthersWrongZh": {
+        "B": "frequency counter 主要测频率。",
+        "C": "logic probe 用于数字逻辑电平检查。",
+        "D": "field-strength meter 主要测场强，不是复杂阻抗随频率曲线。"
+      },
+      "summaryEn": "A vector network analyzer can display complex impedance and related network parameters across frequency.",
+      "whyCorrectEn": "A VNA measures magnitude and phase, which allows it to derive complex impedance, S-parameters, and similar information.",
+      "whyOthersWrongEn": {
+        "B": "A frequency counter mainly measures frequency.",
+        "C": "A logic probe checks digital logic levels.",
+        "D": "A field-strength meter measures field strength, not complex impedance versus frequency."
+      },
+      "terms": [
+        {
+          "term": "vector network analyzer",
+          "translationZh": "矢量网络分析仪",
+          "noteZh": "常用于天线、滤波器、传输线测量。",
+          "translationEn": "vector network analyzer",
+          "noteEn": "Commonly used for antennas, filters, and transmission lines."
+        },
+        {
+          "term": "complex impedance",
+          "translationZh": "复阻抗",
+          "noteZh": "包含实部 resistance 和虚部 reactance。",
+          "translationEn": "complex impedance",
+          "noteEn": "Includes real resistance and imaginary reactance."
+        }
+      ],
+      "memoryHint": "看到 complex impedance over frequency，想到 VNA。",
+      "memoryHintEn": "Complex impedance over frequency points to a VNA."
+    },
+    {
+      "sourceQuestionId": "E5A01",
+      "reviewStatus": "reviewed",
+      "summaryZh": "Resonance 是电容电抗和电感电抗大小相等、符号相反的条件。",
+      "whyCorrectZh": "在 resonance 时，capacitive reactance 与 inductive reactance 互相抵消，电路表现由 resistance 主导。",
+      "whyOthersWrongZh": {
+        "B": "实际导体电阻不会因为谐振自动变成零。",
+        "C": "电池电压最大点不是 resonance 的定义。",
+        "D": "谐振不意味着电流不能流动。"
+      },
+      "summaryEn": "Resonance occurs when capacitive reactance and inductive reactance are equal in magnitude and opposite in sign.",
+      "whyCorrectEn": "At resonance, capacitive and inductive reactance cancel, so the circuit behavior is dominated by resistance.",
+      "whyOthersWrongEn": {
+        "B": "Real conductor resistance does not automatically become zero at resonance.",
+        "C": "Maximum battery voltage is not the definition of resonance.",
+        "D": "Resonance does not mean current cannot flow."
+      },
+      "terms": [
+        {
+          "term": "resonance",
+          "translationZh": "谐振",
+          "noteZh": "考试常与 LC 电路和天线调谐关联。",
+          "translationEn": "resonance",
+          "noteEn": "Often tied to LC circuits and antenna tuning."
+        },
+        {
+          "term": "reactance",
+          "translationZh": "电抗",
+          "noteZh": "电容和电感造成的交流阻碍。",
+          "translationEn": "reactance",
+          "noteEn": "AC opposition caused by capacitance or inductance."
+        }
+      ],
+      "memoryHint": "XC 和 XL 大小相等时谐振。",
+      "memoryHintEn": "Resonance: XC and XL have equal magnitude."
+    },
+    {
+      "sourceQuestionId": "E9A01",
+      "reviewStatus": "reviewed",
+      "summaryZh": "Antenna aperture 是天线捕获电磁能量的有效面积。",
+      "whyCorrectZh": "有效 aperture 与天线 gain 和波长有关，用来描述接收能量的能力。",
+      "whyOthersWrongZh": {
+        "A": "aperture 不是环形天线上的物理孔洞。",
+        "C": "同轴连接器直径不是 antenna aperture。",
+        "D": "馈线导体间距与 aperture 定义不同。"
+      },
+      "summaryEn": "Antenna aperture is the effective area over which an antenna captures electromagnetic energy.",
+      "whyCorrectEn": "Effective aperture is related to antenna gain and wavelength and describes receiving capability.",
+      "whyOthersWrongEn": {
+        "A": "Aperture does not mean a physical hole in a loop antenna.",
+        "C": "The diameter of a coaxial connector is not antenna aperture.",
+        "D": "Feed line conductor spacing is different from aperture."
+      },
+      "terms": [
+        {
+          "term": "antenna aperture",
+          "translationZh": "天线孔径/有效面积",
+          "noteZh": "更像接收能量的有效截面积，而不一定是物理面积。",
+          "translationEn": "antenna aperture",
+          "noteEn": "An effective capture area, not necessarily a physical area."
+        },
+        {
+          "term": "gain",
+          "translationZh": "增益",
+          "noteZh": "天线在特定方向集中能量的能力。",
+          "translationEn": "gain",
+          "noteEn": "The ability to concentrate energy in a given direction."
+        }
+      ],
+      "memoryHint": "aperture = effective capture area。",
+      "memoryHintEn": "Aperture = effective capture area."
+    }
+  ]
+}

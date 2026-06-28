@@ -1,0 +1,115 @@
+{
+  "poolId": "general-2023-sample",
+  "locale": "bilingual",
+  "generatedAt": "2026-06-27T00:00:00.000Z",
+  "explanations": [
+    {
+      "sourceQuestionId": "G1A01",
+      "reviewStatus": "reviewed",
+      "summaryZh": "General 执照在多个 HF 频段拥有部分 phone 权限，但不是所有频段全段权限。",
+      "whyCorrectZh": "General Class licensee 的 HF phone privilege 覆盖若干频段的指定片段，需要遵守 FCC 频段表。",
+      "whyOthersWrongZh": {
+        "A": "General 不只限于 10 meters。",
+        "B": "General 不是所有 HF bands 的全部片段都有 phone 权限。",
+        "D": "General 明确有 HF 权限。"
+      },
+      "summaryEn": "A General license includes phone privileges on parts of several HF bands, but not every segment of every band.",
+      "whyCorrectEn": "General Class HF phone privileges cover specified portions of several bands. Operators still need to follow the FCC band plan and privilege table.",
+      "whyOthersWrongEn": {
+        "A": "General privileges are not limited to 10 meters.",
+        "B": "General licensees do not have phone privileges on every part of every HF band.",
+        "D": "General licensees do have HF privileges."
+      },
+      "terms": [
+        {
+          "term": "HF",
+          "translationZh": "高频",
+          "noteZh": "通常指 3 到 30 MHz。",
+          "translationEn": "high frequency",
+          "noteEn": "Usually 3 to 30 MHz."
+        },
+        {
+          "term": "phone privilege",
+          "translationZh": "语音通信权限",
+          "noteZh": "phone 在考试语境里通常指语音模式。",
+          "translationEn": "voice operating privilege",
+          "noteEn": "In exam wording, phone usually means voice modes."
+        }
+      ],
+      "memoryHint": "General = 很多 HF 权限，但不是全段全模式。",
+      "memoryHintEn": "General = many HF privileges, not all segments and modes."
+    },
+    {
+      "sourceQuestionId": "G5A01",
+      "reviewStatus": "reviewed",
+      "summaryZh": "Impedance 是交流电路中对电流的总阻碍，包括 resistance 和 reactance。",
+      "whyCorrectZh": "在 AC 中，电感和电容会产生 reactance，因此 impedance 比单纯 DC resistance 更完整。",
+      "whyOthersWrongZh": {
+        "B": "DC voltage 不是 impedance。",
+        "C": "无线电波速度与 impedance 不是同一个概念。",
+        "D": "modulation amount 描述调制深度，不是阻抗。"
+      },
+      "summaryEn": "Impedance is the total opposition to current in an AC circuit, including resistance and reactance.",
+      "whyCorrectEn": "In AC circuits, inductors and capacitors create reactance, so impedance is more complete than simple DC resistance.",
+      "whyOthersWrongEn": {
+        "B": "DC voltage is not impedance.",
+        "C": "Radio wave speed is not the same concept as impedance.",
+        "D": "Modulation amount describes modulation depth, not impedance."
+      },
+      "terms": [
+        {
+          "term": "impedance",
+          "translationZh": "阻抗",
+          "noteZh": "符号通常是 Z，单位 ohm。",
+          "translationEn": "impedance",
+          "noteEn": "Usually symbolized as Z and measured in ohms."
+        },
+        {
+          "term": "reactance",
+          "translationZh": "电抗",
+          "noteZh": "由电容或电感造成的交流阻碍。",
+          "translationEn": "reactance",
+          "noteEn": "Opposition in AC caused by capacitance or inductance."
+        }
+      ],
+      "memoryHint": "AC 里 resistance + reactance = impedance。",
+      "memoryHintEn": "In AC, resistance + reactance = impedance."
+    },
+    {
+      "sourceQuestionId": "G9A01",
+      "reviewStatus": "reviewed",
+      "summaryZh": "SWR 衡量馈线和负载之间的阻抗匹配程度。",
+      "whyCorrectZh": "如果 feed line 与 antenna/load 不匹配，会产生 reflected power，形成 standing wave。",
+      "whyOthersWrongZh": {
+        "A": "SWR 不衡量 modulation depth。",
+        "C": "天线单元数量不是 SWR。",
+        "D": "receiver noise figure 是接收机噪声性能。"
+      },
+      "summaryEn": "SWR measures how well a feed line and load are impedance matched.",
+      "whyCorrectEn": "When the feed line and antenna or load are mismatched, reflected power creates a standing wave.",
+      "whyOthersWrongEn": {
+        "A": "SWR does not measure modulation depth.",
+        "C": "The number of antenna elements is not SWR.",
+        "D": "Receiver noise figure describes receiver noise performance."
+      },
+      "terms": [
+        {
+          "term": "SWR",
+          "translationZh": "驻波比",
+          "noteZh": "越接近 1:1 匹配越好。",
+          "translationEn": "standing wave ratio",
+          "noteEn": "Closer to 1:1 means a better match."
+        },
+        {
+          "term": "feed line",
+          "translationZh": "馈线",
+          "noteZh": "连接发射机和天线的传输线。",
+          "translationEn": "feed line",
+          "noteEn": "The transmission line between the transmitter and antenna."
+        }
+      ],
+      "memoryHint": "SWR 关心 match。",
+      "memoryHintEn": "SWR is about the match."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "technician-2026-sample",
+    "level": "technician",
+    "title": "Technician Class Question Pool Sample",
+    "effectiveFrom": "2026-07-01",
+    "effectiveTo": "2030-06-30",
+    "sourceUrl": "https://www.ncvec.org/index.php/2026-2030-technician-question-pool",
+    "errataVersion": "sample-seed",
+    "importedAt": "2026-06-27T00:00:00.000Z",
+    "license": "NCVEC question pools are published for public use; verify current terms at source.",
+    "isSample": true,
+    "path": "/data/pools/technician.json",
+    "explanationPath": "/data/explanations/zh-CN/technician.json",
+    "examQuestionCount": 35,
+    "passingScore": 26
+  },
+  {
+    "id": "general-2023-sample",
+    "level": "general",
+    "title": "General Class Question Pool Sample",
+    "effectiveFrom": "2023-07-01",
+    "effectiveTo": "2027-06-30",
+    "sourceUrl": "https://www.ncvec.org/index.php/2023-2027-general-question-pool-release",
+    "errataVersion": "sample-seed",
+    "importedAt": "2026-06-27T00:00:00.000Z",
+    "license": "NCVEC question pools are published for public use; verify current terms at source.",
+    "isSample": true,
+    "path": "/data/pools/general.json",
+    "explanationPath": "/data/explanations/zh-CN/general.json",
+    "examQuestionCount": 35,
+    "passingScore": 26
+  },
+  {
+    "id": "extra-2024-sample",
+    "level": "extra",
+    "title": "Amateur Extra Class Question Pool Sample",
+    "effectiveFrom": "2024-07-01",
+    "effectiveTo": "2028-06-30",
+    "sourceUrl": "https://www.ncvec.org/index.php/2024-2028-extra-class-question-pool-release",
+    "errataVersion": "sample-seed",
+    "importedAt": "2026-06-27T00:00:00.000Z",
+    "license": "NCVEC question pools are published for public use; verify current terms at source.",
+    "isSample": true,
+    "path": "/data/pools/extra.json",
+    "explanationPath": "/data/explanations/zh-CN/extra.json",
+    "examQuestionCount": 50,
+    "passingScore": 37
+  }
+]

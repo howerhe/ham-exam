@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "id": "extra-2024-sample",
+    "level": "extra",
+    "title": "Amateur Extra Class Question Pool Sample",
+    "effectiveFrom": "2024-07-01",
+    "effectiveTo": "2028-06-30",
+    "sourceUrl": "https://www.ncvec.org/index.php/2024-2028-extra-class-question-pool-release",
+    "errataVersion": "sample-seed",
+    "importedAt": "2026-06-27T00:00:00.000Z",
+    "license": "NCVEC question pools are published for public use; verify current terms at source.",
+    "isSample": true
+  },
+  "questions": [
+    {
+      "id": "E4A01",
+      "poolId": "extra-2024-sample",
+      "level": "extra",
+      "subelement": "E4",
+      "group": "A",
+      "text": "Which instrument is used to display complex impedance over frequency?",
+      "choices": [
+        { "key": "A", "text": "Vector network analyzer" },
+        { "key": "B", "text": "Frequency counter" },
+        { "key": "C", "text": "Logic probe" },
+        { "key": "D", "text": "Field-strength meter only" }
+      ],
+      "correct": "A"
+    },
+    {
+      "id": "E5A01",
+      "poolId": "extra-2024-sample",
+      "level": "extra",
+      "subelement": "E5",
+      "group": "A",
+      "text": "What is resonance in an electrical circuit?",
+      "choices": [
+        { "key": "A", "text": "The condition where capacitive and inductive reactance are equal in magnitude" },
+        { "key": "B", "text": "The point where resistance becomes zero in all conductors" },
+        { "key": "C", "text": "The frequency where a battery supplies maximum voltage" },
+        { "key": "D", "text": "The point where current cannot flow" }
+      ],
+      "correct": "A"
+    },
+    {
+      "id": "E9A01",
+      "poolId": "extra-2024-sample",
+      "level": "extra",
+      "subelement": "E9",
+      "group": "A",
+      "text": "What is meant by antenna aperture?",
+      "choices": [
+        { "key": "A", "text": "The physical hole in a loop antenna" },
+        { "key": "B", "text": "The effective area over which an antenna captures energy" },
+        { "key": "C", "text": "The diameter of a coax connector" },
+        { "key": "D", "text": "The spacing between feed-line conductors" }
+      ],
+      "correct": "B"
+    }
+  ]
+}

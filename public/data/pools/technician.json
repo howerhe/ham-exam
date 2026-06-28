@@ -1,0 +1,76 @@
+{
+  "metadata": {
+    "id": "technician-2026-sample",
+    "level": "technician",
+    "title": "Technician Class Question Pool Sample",
+    "effectiveFrom": "2026-07-01",
+    "effectiveTo": "2030-06-30",
+    "sourceUrl": "https://www.ncvec.org/index.php/2026-2030-technician-question-pool",
+    "errataVersion": "sample-seed",
+    "importedAt": "2026-06-27T00:00:00.000Z",
+    "license": "NCVEC question pools are published for public use; verify current terms at source.",
+    "isSample": true
+  },
+  "questions": [
+    {
+      "id": "T1A01",
+      "poolId": "technician-2026-sample",
+      "level": "technician",
+      "subelement": "T1",
+      "group": "A",
+      "text": "Which agency regulates and enforces the rules for the Amateur Radio Service in the United States?",
+      "choices": [
+        { "key": "A", "text": "FEMA" },
+        { "key": "B", "text": "The FCC" },
+        { "key": "C", "text": "The ITU" },
+        { "key": "D", "text": "The Department of Commerce" }
+      ],
+      "correct": "B"
+    },
+    {
+      "id": "T5A01",
+      "poolId": "technician-2026-sample",
+      "level": "technician",
+      "subelement": "T5",
+      "group": "A",
+      "text": "Electrical current is measured in which of the following units?",
+      "choices": [
+        { "key": "A", "text": "Volts" },
+        { "key": "B", "text": "Watts" },
+        { "key": "C", "text": "Ohms" },
+        { "key": "D", "text": "Amperes" }
+      ],
+      "correct": "D"
+    },
+    {
+      "id": "T9A01",
+      "poolId": "technician-2026-sample",
+      "level": "technician",
+      "subelement": "T9",
+      "group": "A",
+      "text": "What is a beam antenna?",
+      "choices": [
+        { "key": "A", "text": "An antenna built from a steel I-beam" },
+        { "key": "B", "text": "An antenna that concentrates signals in one direction" },
+        { "key": "C", "text": "An antenna used only for satellite downlinks" },
+        { "key": "D", "text": "An antenna that requires no feed line" }
+      ],
+      "correct": "B"
+    },
+    {
+      "id": "T0A01",
+      "poolId": "technician-2026-sample",
+      "level": "technician",
+      "subelement": "T0",
+      "group": "A",
+      "text": "Which of the following is a safety hazard of a 12-volt storage battery?",
+      "choices": [
+        { "key": "A", "text": "Touching both terminals can cause a fatal shock" },
+        { "key": "B", "text": "Short circuits can cause burns or fires" },
+        { "key": "C", "text": "It emits ionizing radiation" },
+        { "key": "D", "text": "It cannot deliver high current" }
+      ],
+      "correct": "B"
+    }
+  ]
+}

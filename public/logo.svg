@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Ham Exam logo</title>
+  <desc id="desc">A radio signal mark with the letters HX.</desc>
+  <rect width="64" height="64" rx="14" fill="#173b47"/>
+  <path d="M15 44h34" fill="none" stroke="#f7faf8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M22 44 32 18l10 26" fill="none" stroke="#f7faf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26.5 34h11" fill="none" stroke="#f7faf8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M19 15c-4 4-6 9-6 15M45 15c4 4 6 9 6 15" fill="none" stroke="#79b7bb" stroke-width="3" stroke-linecap="round"/>
+  <path d="M24 19c-2 3-3 6-3 10M40 19c2 3 3 6 3 10" fill="none" stroke="#e6ba68" stroke-width="3" stroke-linecap="round"/>
+</svg>

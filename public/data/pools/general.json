@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "id": "general-2023-sample",
+    "level": "general",
+    "title": "General Class Question Pool Sample",
+    "effectiveFrom": "2023-07-01",
+    "effectiveTo": "2027-06-30",
+    "sourceUrl": "https://www.ncvec.org/index.php/2023-2027-general-question-pool-release",
+    "errataVersion": "sample-seed",
+    "importedAt": "2026-06-27T00:00:00.000Z",
+    "license": "NCVEC question pools are published for public use; verify current terms at source.",
+    "isSample": true
+  },
+  "questions": [
+    {
+      "id": "G1A01",
+      "poolId": "general-2023-sample",
+      "level": "general",
+      "subelement": "G1",
+      "group": "A",
+      "text": "On which HF bands does a General Class licensee have phone privileges?",
+      "choices": [
+        { "key": "A", "text": "Only 10 meters" },
+        { "key": "B", "text": "All amateur HF bands, subject to band plan limits" },
+        { "key": "C", "text": "Selected portions of several HF bands" },
+        { "key": "D", "text": "No HF bands" }
+      ],
+      "correct": "C"
+    },
+    {
+      "id": "G5A01",
+      "poolId": "general-2023-sample",
+      "level": "general",
+      "subelement": "G5",
+      "group": "A",
+      "text": "What is impedance?",
+      "choices": [
+        { "key": "A", "text": "The opposition to AC current flow" },
+        { "key": "B", "text": "The measure of DC voltage only" },
+        { "key": "C", "text": "The speed of a radio wave" },
+        { "key": "D", "text": "The amount of modulation applied" }
+      ],
+      "correct": "A"
+    },
+    {
+      "id": "G9A01",
+      "poolId": "general-2023-sample",
+      "level": "general",
+      "subelement": "G9",
+      "group": "A",
+      "text": "What is standing wave ratio (SWR)?",
+      "choices": [
+        { "key": "A", "text": "A measure of modulation depth" },
+        { "key": "B", "text": "A measure of impedance match between feed line and load" },
+        { "key": "C", "text": "A count of antenna elements" },
+        { "key": "D", "text": "A measure of receiver noise figure" }
+      ],
+      "correct": "B"
+    }
+  ]
+}

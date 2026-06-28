@@ -1,0 +1,151 @@
+{
+  "poolId": "technician-2026-sample",
+  "locale": "bilingual",
+  "generatedAt": "2026-06-27T00:00:00.000Z",
+  "explanations": [
+    {
+      "sourceQuestionId": "T1A01",
+      "reviewStatus": "reviewed",
+      "summaryZh": "美国业余无线电业务由 FCC 监管和执法。",
+      "whyCorrectZh": "FCC 是 Federal Communications Commission，负责美国无线电频谱和业余无线电规则。",
+      "whyOthersWrongZh": {
+        "A": "FEMA 负责应急管理，不是业余无线电规则监管机构。",
+        "C": "ITU 是国际组织，不直接给美国业余电台执法。",
+        "D": "Department of Commerce 不负责业余无线电执照规则执法。"
+      },
+      "summaryEn": "The FCC regulates and enforces the Amateur Radio Service in the United States.",
+      "whyCorrectEn": "FCC stands for Federal Communications Commission. It is responsible for U.S. radio spectrum rules, including amateur radio.",
+      "whyOthersWrongEn": {
+        "A": "FEMA handles emergency management, not amateur radio rule enforcement.",
+        "C": "The ITU is an international organization and does not directly enforce U.S. amateur station rules.",
+        "D": "The Department of Commerce is not the agency that enforces amateur radio license rules."
+      },
+      "terms": [
+        {
+          "term": "FCC",
+          "translationZh": "美国联邦通信委员会",
+          "noteZh": "考试中看到 regulation 或 enforcement，通常要联想到 FCC。",
+          "translationEn": "Federal Communications Commission",
+          "noteEn": "For regulation or enforcement questions, think FCC."
+        },
+        {
+          "term": "Amateur Radio Service",
+          "translationZh": "业余无线电业务",
+          "noteZh": "这是法规里的正式服务名称。",
+          "translationEn": "Amateur Radio Service",
+          "noteEn": "This is the formal regulatory name for the service."
+        }
+      ],
+      "memoryHint": "美国国内规则和执法：FCC。",
+      "memoryHintEn": "U.S. rules and enforcement: FCC."
+    },
+    {
+      "sourceQuestionId": "T5A01",
+      "reviewStatus": "reviewed",
+      "summaryZh": "电流的单位是 ampere，常写作 A。",
+      "whyCorrectZh": "Current 表示电荷流动的速率，标准单位是 ampere。",
+      "whyOthersWrongZh": {
+        "A": "Volt 是电压单位。",
+        "B": "Watt 是功率单位。",
+        "C": "Ohm 是电阻单位。"
+      },
+      "summaryEn": "The unit of electric current is the ampere, often written as A.",
+      "whyCorrectEn": "Current is the rate of electric charge flow, and its standard unit is the ampere.",
+      "whyOthersWrongEn": {
+        "A": "Volt is the unit of voltage.",
+        "B": "Watt is the unit of power.",
+        "C": "Ohm is the unit of resistance."
+      },
+      "terms": [
+        {
+          "term": "current",
+          "translationZh": "电流",
+          "noteZh": "表示电荷流动。",
+          "translationEn": "current",
+          "noteEn": "Electric charge flow."
+        },
+        {
+          "term": "ampere",
+          "translationZh": "安培",
+          "noteZh": "电流单位，符号 A。",
+          "translationEn": "ampere",
+          "noteEn": "The unit of current, symbol A."
+        }
+      ],
+      "memoryHint": "Current = Ampere。",
+      "memoryHintEn": "Current = ampere."
+    },
+    {
+      "sourceQuestionId": "T9A01",
+      "reviewStatus": "reviewed",
+      "summaryZh": "Beam antenna 是具有方向性的天线，会把能量集中到某个方向。",
+      "whyCorrectZh": "Beam antenna 的关键是 directional gain，能增强某方向的发射和接收。",
+      "whyOthersWrongZh": {
+        "A": "beam 不是指建筑钢梁。",
+        "C": "beam antenna 可用于多种通信，不只用于卫星下行。",
+        "D": "方向性天线仍然需要馈线或其他馈电方式。"
+      },
+      "summaryEn": "A beam antenna is directional and concentrates energy in a particular direction.",
+      "whyCorrectEn": "The key idea is directional gain: a beam antenna improves transmitting and receiving in one direction.",
+      "whyOthersWrongEn": {
+        "A": "In this context, beam does not mean a structural steel beam.",
+        "C": "A beam antenna can be used for many kinds of communication, not only satellite downlinks.",
+        "D": "Directional antennas still need a feed line or another feed method."
+      },
+      "terms": [
+        {
+          "term": "beam antenna",
+          "translationZh": "定向天线",
+          "noteZh": "常见例子包括 Yagi。",
+          "translationEn": "beam antenna",
+          "noteEn": "A Yagi is a common example."
+        },
+        {
+          "term": "directional gain",
+          "translationZh": "方向增益",
+          "noteZh": "把辐射或接收能力集中到特定方向。",
+          "translationEn": "directional gain",
+          "noteEn": "Radiation or reception is concentrated in a specific direction."
+        }
+      ],
+      "memoryHint": "Beam 像手电筒光束，有方向。",
+      "memoryHintEn": "Think of a flashlight beam: it points in a direction."
+    },
+    {
+      "sourceQuestionId": "T0A01",
+      "reviewStatus": "reviewed",
+      "summaryZh": "12 伏电池电压不高，但能输出很大的短路电流，可能造成灼伤或火灾。",
+      "whyCorrectZh": "Storage battery 内阻低，短路时电流可能非常大，会让导线、工具或端子迅速发热。",
+      "whyOthersWrongZh": {
+        "A": "12 V 通常不足以通过皮肤造成致命电击，但仍需谨慎。",
+        "C": "普通铅酸或锂电池不会发出 ionizing radiation。",
+        "D": "这正好相反，电池可以提供很高 current。"
+      },
+      "summaryEn": "A 12-volt battery is low voltage, but it can deliver high short-circuit current that may cause burns or fire.",
+      "whyCorrectEn": "A storage battery has low internal resistance. During a short circuit, very high current can quickly heat wires, tools, or terminals.",
+      "whyOthersWrongEn": {
+        "A": "12 V is usually not enough to cause a fatal shock through skin, but it still deserves care.",
+        "C": "Typical lead-acid or lithium batteries do not emit ionizing radiation.",
+        "D": "This is the opposite of the hazard: batteries can supply high current."
+      },
+      "terms": [
+        {
+          "term": "short circuit",
+          "translationZh": "短路",
+          "noteZh": "低阻抗路径会导致大电流。",
+          "translationEn": "short circuit",
+          "noteEn": "A low-resistance path can produce very high current."
+        },
+        {
+          "term": "storage battery",
+          "translationZh": "蓄电池",
+          "noteZh": "能储存并释放较大能量。",
+          "translationEn": "storage battery",
+          "noteEn": "It stores and can release significant energy."
+        }
+      ],
+      "memoryHint": "低压不等于低能量。",
+      "memoryHintEn": "Low voltage does not always mean low energy."
+    }
+  ]
+}
