@@ -46,36 +46,30 @@ export interface QuestionPool {
 
 export interface PoolCatalogItem extends PoolMetadata {
   path: string;
-  explanationPath: string;
+  explanationPaths: Record<Locale, string>;
   examQuestionCount: number;
   passingScore: number;
 }
 
 export interface TermExplanation {
   term: string;
-  translationZh: string;
-  noteZh: string;
-  translationEn?: string;
-  noteEn?: string;
+  translation?: string;
+  note: string;
 }
 
 export interface Explanation {
   sourceQuestionId: string;
   reviewStatus: ReviewStatus;
-  summaryZh: string;
-  whyCorrectZh: string;
-  whyOthersWrongZh: Partial<Record<ChoiceKey, string>>;
-  summaryEn?: string;
-  whyCorrectEn?: string;
-  whyOthersWrongEn?: Partial<Record<ChoiceKey, string>>;
+  summary: string;
+  whyCorrect: string;
+  whyOthersWrong: Partial<Record<ChoiceKey, string>>;
   terms: TermExplanation[];
   memoryHint?: string;
-  memoryHintEn?: string;
 }
 
 export interface ExplanationSet {
   poolId: string;
-  locale: Locale | "bilingual";
+  locale: Locale;
   generatedAt: string;
   explanations: Explanation[];
 }

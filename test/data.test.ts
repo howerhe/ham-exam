@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { ExplanationSet, PoolCatalogItem, QuestionPool } from "../src/domain/types";
+import type { ExplanationSet, Locale, PoolCatalogItem, QuestionPool } from "../src/domain/types";
 import { validateCatalog, validateDataPair } from "../src/domain/validation";
 
 async function readJson<T>(path: string): Promise<T> {
@@ -15,8 +15,11 @@ describe("seed data", () => {
 
     for (const item of catalog) {
       const pool = await readJson<QuestionPool>(`public${item.path}`);
-      const explanations = await readJson<ExplanationSet>(`public${item.explanationPath}`);
-      expect(validateDataPair(pool, explanations)).toEqual([]);
+      for (const [locale, path] of getExplanationEntries(item)) {
+        const explanations = await readJson<ExplanationSet>(`public${path}`);
+        expect(explanations.locale).toBe(locale);
+        expect(validateDataPair(pool, explanations)).toEqual([]);
+      }
     }
   });
 
@@ -29,3 +32,7 @@ describe("seed data", () => {
     expect(rules.extra).toMatchObject({ examQuestionCount: 50, passingScore: 37 });
   });
 });
+
+function getExplanationEntries(item: PoolCatalogItem): Array<[Locale, string]> {
+  return Object.entries(item.explanationPaths) as Array<[Locale, string]>;
+}

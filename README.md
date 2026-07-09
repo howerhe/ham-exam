@@ -15,8 +15,8 @@ Ham Exam is a lightweight, open-source, bilingual study app for U.S. amateur rad
 - 界面和解析支持中文/英文切换，题目保持 NCVEC 英文原文。  
   Switch the interface and explanations between Chinese and English while preserving original NCVEC question text.
 
-- 答题后显示正确答案、双语解释、术语说明、干扰项说明和记忆提示。  
-  After answering, view the correct answer, bilingual explanations, term notes, distractor notes, and memory hints.
+- 答题后按当前界面语言显示正确答案解析、术语说明、可用的干扰项说明和记忆提示。
+  After answering, view localized correct-answer explanations, term notes, available distractor notes, and memory hints.
 
 - 模考规则说明展示题数、及格线和样例题库限制。  
   Mock exam rules show question counts, passing scores, and sample-pool limitations.
@@ -91,17 +91,17 @@ npm run data:validate
 5. 更新 `public/data/catalog.json` 中的 `id`、有效期、errata、`isSample` 和路径。  
    Update `id`, effective dates, errata metadata, `isSample`, and paths in `public/data/catalog.json`.
 
-6. 生成或整理双语解析草稿，审核后将 `reviewStatus` 改为 `reviewed`。  
-   Generate or edit bilingual explanation drafts, then mark them as `reviewed` after review.
+6. 生成或整理中英文解析草稿。解析按 locale 分文件存放，审核后将 `reviewStatus` 改为 `reviewed`。
+   Generate or edit Chinese and English explanation drafts. Explanations are stored in locale-specific files; mark them as `reviewed` after review.
 
 ```bash
 npm run data:generate-explanations
 npm run data:check-explanations
 ```
 
-解析文件应包含 `summaryZh`/`whyCorrectZh` 和 `summaryEn`/`whyCorrectEn`，并为术语提供中英文说明。当前 importer 期望输入已经是 normalized JSON；PDF/DOCX 原始抽取应作为单独的人工审核步骤。
+解析文件应包含 `summary`、`whyCorrect`、`whyOthersWrong`、`terms` 和可选的 `memoryHint`。中文文件位于 `public/data/explanations/zh-CN`，英文文件位于 `public/data/explanations/en`，并由 `catalog.json` 的 `explanationPaths` 指向。当前 importer 期望输入已经是 normalized JSON；PDF/DOCX 原始抽取应作为单独的人工审核步骤。
 
-Explanation files should include `summaryZh`/`whyCorrectZh` and `summaryEn`/`whyCorrectEn`, plus bilingual term notes. The current importer expects already-normalized JSON; raw PDF/DOCX extraction should remain a separate human-reviewed step.
+Explanation files should include `summary`, `whyCorrect`, `whyOthersWrong`, `terms`, and optional `memoryHint`. Chinese files live under `public/data/explanations/zh-CN`, English files live under `public/data/explanations/en`, and `catalog.json` points to them through `explanationPaths`. The current importer expects already-normalized JSON; raw PDF/DOCX extraction should remain a separate human-reviewed step.
 
 ## 开发 / Development
 

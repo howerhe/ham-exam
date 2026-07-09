@@ -1,5 +1,7 @@
-import type { ExplanationSet, PoolCatalogItem, QuestionPool } from "./types";
+import type { ChoiceKey, ExplanationSet, Locale, PoolCatalogItem, QuestionPool } from "./types";
 import { validateQuestionPool } from "./questions";
+
+const supportedLocales: Locale[] = ["zh-CN", "en"];
 
 export function validateCatalog(catalog: PoolCatalogItem[]): string[] {
   const errors: string[] = [];
@@ -16,6 +18,14 @@ export function validateCatalog(catalog: PoolCatalogItem[]): string[] {
     if (item.passingScore <= 0) {
       errors.push(`${item.id}: passingScore must be positive`);
     }
+    if (!item.path?.trim()) {
+      errors.push(`${item.id}: path is required`);
+    }
+    for (const locale of supportedLocales) {
+      if (!item.explanationPaths?.[locale]?.trim()) {
+        errors.push(`${item.id}: explanationPaths.${locale} is required`);
+      }
+    }
   }
 
   return errors;
@@ -23,40 +33,43 @@ export function validateCatalog(catalog: PoolCatalogItem[]): string[] {
 
 export function validateDataPair(pool: QuestionPool, explanations: ExplanationSet): string[] {
   const errors = validateQuestionPool(pool);
-  const activeQuestionIds = new Set(pool.questions.filter((question) => !question.withdrawn).map((q) => q.id));
-
+  const activeQuestions = pool.questions.filter((question) => !question.withdrawn);
+  const activeQuestionIds = new Set(activeQuestions.map((q) => q.id));
+  const questionsById = new Map(activeQuestions.map((question) => [question.id, question]));
   if (pool.metadata.id !== explanations.poolId) {
     errors.push(`${pool.metadata.id}: explanation poolId does not match`);
   }
+  if (!supportedLocales.includes(explanations.locale)) {
+    errors.push(`${pool.metadata.id}: explanation locale is not supported`);
+  }
 
   for (const explanation of explanations.explanations) {
+    const question = questionsById.get(explanation.sourceQuestionId);
     if (!activeQuestionIds.has(explanation.sourceQuestionId)) {
       errors.push(`${explanation.sourceQuestionId}: explanation does not match an active question`);
     }
-    if (!explanation.summaryZh.trim()) {
-      errors.push(`${explanation.sourceQuestionId}: summaryZh is empty`);
+    if (!explanation.summary.trim()) {
+      errors.push(`${explanation.sourceQuestionId}: summary is empty`);
     }
-    if (!explanation.whyCorrectZh.trim()) {
-      errors.push(`${explanation.sourceQuestionId}: whyCorrectZh is empty`);
-    }
-    if (!explanation.summaryEn?.trim()) {
-      errors.push(`${explanation.sourceQuestionId}: summaryEn is empty`);
-    }
-    if (!explanation.whyCorrectEn?.trim()) {
-      errors.push(`${explanation.sourceQuestionId}: whyCorrectEn is empty`);
+    if (!explanation.whyCorrect.trim()) {
+      errors.push(`${explanation.sourceQuestionId}: whyCorrect is empty`);
     }
     for (const term of explanation.terms) {
-      if (!term.translationZh.trim()) {
-        errors.push(`${explanation.sourceQuestionId}: ${term.term} translationZh is empty`);
+      if (explanations.locale !== "en" && !term.translation?.trim()) {
+        errors.push(`${explanation.sourceQuestionId}: ${term.term} translation is empty`);
       }
-      if (!term.noteZh.trim()) {
-        errors.push(`${explanation.sourceQuestionId}: ${term.term} noteZh is empty`);
+      if (!term.note.trim()) {
+        errors.push(`${explanation.sourceQuestionId}: ${term.term} note is empty`);
       }
-      if (!term.translationEn?.trim()) {
-        errors.push(`${explanation.sourceQuestionId}: ${term.term} translationEn is empty`);
-      }
-      if (!term.noteEn?.trim()) {
-        errors.push(`${explanation.sourceQuestionId}: ${term.term} noteEn is empty`);
+    }
+    if (question) {
+      const wrongChoiceKeys = new Set(
+        question.choices.filter((choice) => choice.key !== question.correct).map((choice) => choice.key)
+      );
+      for (const choiceKey of Object.keys(explanation.whyOthersWrong)) {
+        if (!wrongChoiceKeys.has(choiceKey as ChoiceKey)) {
+          errors.push(`${explanation.sourceQuestionId}: whyOthersWrong.${choiceKey} does not match an incorrect choice`);
+        }
       }
     }
   }

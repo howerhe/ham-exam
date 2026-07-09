@@ -1,5 +1,5 @@
 import { resolve } from "node:path";
-import type { ExplanationSet, PoolCatalogItem, QuestionPool } from "../src/domain/types";
+import type { ExplanationSet, Locale, PoolCatalogItem, QuestionPool } from "../src/domain/types";
 import { validateCatalog, validateDataPair } from "../src/domain/validation";
 import { readJsonFile } from "./read-json";
 
@@ -10,8 +10,13 @@ const errors = validateCatalog(catalog);
 
 for (const item of catalog) {
   const pool = await readJsonFile<QuestionPool>(resolve(root, `public${item.path}`));
-  const explanations = await readJsonFile<ExplanationSet>(resolve(root, `public${item.explanationPath}`));
-  errors.push(...validateDataPair(pool, explanations));
+  for (const [locale, explanationPath] of getExplanationEntries(item)) {
+    const explanations = await readJsonFile<ExplanationSet>(resolve(root, `public${explanationPath}`));
+    if (explanations.locale !== locale) {
+      errors.push(`${item.id}: ${explanationPath} declares locale ${explanations.locale}, expected ${locale}`);
+    }
+    errors.push(...validateDataPair(pool, explanations));
+  }
 
   const active = pool.questions.filter((question) => !question.withdrawn);
   if (active.length < item.examQuestionCount) {
@@ -27,3 +32,7 @@ if (errors.length) {
 }
 
 console.log(`Validated ${catalog.length} pool entries.`);
+
+function getExplanationEntries(item: PoolCatalogItem): Array<[Locale, string]> {
+  return Object.entries(item.explanationPaths) as Array<[Locale, string]>;
+}

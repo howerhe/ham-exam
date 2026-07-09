@@ -34,6 +34,7 @@ import {
   createInitialProgress,
   isMissedQuestion,
   mergeProgressSnapshots,
+  normalizeProgressForCatalog,
   recordAnswer,
   setPracticeMode,
   setSelectedPool,
@@ -131,6 +132,13 @@ export function App() {
   }, [locale]);
 
   useEffect(() => {
+    const selectedPoolId = progress?.selectedPoolId;
+    if (state !== "ready" || !selectedPoolId || !catalog.length) return;
+    if (explanationSet?.poolId === selectedPoolId && explanationSet.locale === locale) return;
+    void loadExplanationsForLocale(catalog, selectedPoolId, locale);
+  }, [catalog, explanationSet?.locale, explanationSet?.poolId, locale, progress?.selectedPoolId, state]);
+
+  useEffect(() => {
     if (!progress) return;
     progressRef.current = progress;
     void saveProgress(progress);
@@ -201,7 +209,7 @@ export function App() {
   }, [currentQuestion?.id]);
   const currentExplanation = useMemo<Explanation | undefined>(() => {
     if (!currentQuestion || !explanationSet) return undefined;
-    return getReviewedExplanation(explanationSet.explanations, currentQuestion.id);
+    return getReviewedExplanation(explanationSet.explanations, currentQuestion.id, import.meta.env.DEV);
   }, [currentQuestion, explanationSet]);
   const selectedPool = catalog.find((item) => item.id === progress?.selectedPoolId);
   const favoriteQuestionIds = useMemo(() => {
@@ -274,12 +282,16 @@ export function App() {
       const loadedCatalog = await loadCatalog();
       const storedProgress = await loadProgress();
       const storedLocale = await loadLocale();
+      const effectiveLocale = storedLocale && isLocale(storedLocale) ? storedLocale : defaultLocale;
       const incomingSyncProfile = getSyncProfileFromHash();
-      if (storedLocale && isLocale(storedLocale)) {
-        setLocale(storedLocale);
+      if (effectiveLocale !== locale) {
+        setLocale(effectiveLocale);
       }
       localeLoadedRef.current = true;
-      let initialProgress = normalizeProgressMode(storedProgress ?? createInitialProgress(loadedCatalog[0].id));
+      let initialProgress = normalizeProgressForCatalog(
+        normalizeProgressMode(storedProgress ?? createInitialProgress(loadedCatalog[0].id)),
+        loadedCatalog
+      );
       let storedSyncProfile = await loadSyncProfile();
       if (incomingSyncProfile) {
         storedSyncProfile = incomingSyncProfile;
@@ -288,7 +300,10 @@ export function App() {
         try {
           const remote = await pullSnapshot(incomingSyncProfile);
           if (remote) {
-            initialProgress = normalizeProgressMode(mergeProgressSnapshots(initialProgress, remote));
+            initialProgress = normalizeProgressForCatalog(
+              normalizeProgressMode(mergeProgressSnapshots(initialProgress, remote)),
+              loadedCatalog
+            );
           }
           setSyncMessage(tr("syncLinkApplied"));
         } catch (reason) {
@@ -307,7 +322,7 @@ export function App() {
       progressRef.current = initialProgress;
       setProgress(initialProgress);
       setSyncProfile(storedSyncProfile);
-      await loadPoolBundle(loadedCatalog, initialProgress.selectedPoolId, initialExamAttemptId);
+      await loadPoolBundle(loadedCatalog, initialProgress.selectedPoolId, initialExamAttemptId, effectiveLocale);
       setState("ready");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : tr("startError"));
@@ -315,9 +330,17 @@ export function App() {
     }
   }
 
-  async function loadPoolBundle(items: PoolCatalogItem[], poolId: string, nextExamAttemptId?: string) {
+  async function loadPoolBundle(
+    items: PoolCatalogItem[],
+    poolId: string,
+    nextExamAttemptId?: string,
+    nextLocale = locale
+  ) {
     const item = items.find((candidate) => candidate.id === poolId) ?? items[0];
-    const [loadedPool, loadedExplanations] = await Promise.all([loadQuestionPool(item), loadExplanationSet(item)]);
+    const [loadedPool, loadedExplanations] = await Promise.all([
+      loadQuestionPool(item),
+      loadExplanationSet(item, nextLocale)
+    ]);
     setPool(loadedPool);
     setExplanationSet(loadedExplanations);
     setQuestionIndex(0);
@@ -329,6 +352,11 @@ export function App() {
     setSessionComplete(false);
   }
 
+  async function loadExplanationsForLocale(items: PoolCatalogItem[], poolId: string, nextLocale: Locale) {
+    const item = items.find((candidate) => candidate.id === poolId) ?? items[0];
+    setExplanationSet(await loadExplanationSet(item, nextLocale));
+  }
+
   async function selectPool(poolId: string) {
     const currentProgress = progressRef.current ?? progress;
     if (!currentProgress) return;
@@ -337,7 +365,7 @@ export function App() {
     setProgress(nextProgress);
     setSelectedTopic("all");
     closeStudyMenu();
-    await loadPoolBundle(catalog, poolId);
+    await loadPoolBundle(catalog, poolId, undefined, locale);
   }
 
   function selectMode(mode: PracticeMode) {
@@ -525,7 +553,7 @@ export function App() {
     try {
       const remote = await pullSnapshot(syncProfile);
       if (remote) {
-        const nextProgress = mergeProgressSnapshots(progress, remote);
+        const nextProgress = normalizeProgressForCatalog(mergeProgressSnapshots(progress, remote), catalog);
         progressRef.current = nextProgress;
         setProgress(nextProgress);
       }
@@ -579,7 +607,7 @@ export function App() {
     if (!file) return;
     try {
       const backup = parseBackup(await file.text());
-      const normalizedProgress = normalizeProgressMode(backup.progress);
+      const normalizedProgress = normalizeProgressForCatalog(normalizeProgressMode(backup.progress), catalog);
       const backupExamAttemptId = findLatestExamAttemptId(normalizedProgress);
       const nextProgress =
         normalizedProgress.selectedMode === "exam" && !backupExamAttemptId
@@ -614,27 +642,27 @@ export function App() {
   }
 
   function getExplanationSummary(explanation: Explanation): string {
-    return locale === "en" ? explanation.summaryEn || explanation.summaryZh : explanation.summaryZh;
+    return explanation.summary;
   }
 
   function getExplanationWhyCorrect(explanation: Explanation): string {
-    return locale === "en" ? explanation.whyCorrectEn || explanation.whyCorrectZh : explanation.whyCorrectZh;
+    return explanation.whyCorrect;
   }
 
   function getExplanationDistractors(explanation: Explanation): Partial<Record<ChoiceKey, string>> {
-    return locale === "en" ? explanation.whyOthersWrongEn || explanation.whyOthersWrongZh : explanation.whyOthersWrongZh;
+    return explanation.whyOthersWrong;
   }
 
   function getTermTranslation(term: Explanation["terms"][number]): string {
-    return locale === "en" ? term.translationEn || term.translationZh : term.translationZh;
+    return term.translation ?? "";
   }
 
   function getTermNote(term: Explanation["terms"][number]): string {
-    return locale === "en" ? term.noteEn || term.noteZh : term.noteZh;
+    return term.note;
   }
 
   function getMemoryHint(explanation: Explanation): string | undefined {
-    return locale === "en" ? explanation.memoryHintEn || explanation.memoryHint : explanation.memoryHint;
+    return explanation.memoryHint;
   }
 
   const languagePanel = (

@@ -1,4 +1,4 @@
-import type { ExplanationSet, PoolCatalogItem, QuestionPool } from "../domain/types";
+import type { ExplanationSet, Locale, PoolCatalogItem, QuestionPool } from "../domain/types";
 
 export async function loadCatalog(): Promise<PoolCatalogItem[]> {
   return fetchJson<PoolCatalogItem[]>("/data/catalog.json");
@@ -8,8 +8,12 @@ export async function loadQuestionPool(item: PoolCatalogItem): Promise<QuestionP
   return fetchJson<QuestionPool>(item.path);
 }
 
-export async function loadExplanationSet(item: PoolCatalogItem): Promise<ExplanationSet> {
-  return fetchJson<ExplanationSet>(item.explanationPath);
+export async function loadExplanationSet(item: PoolCatalogItem, locale: Locale): Promise<ExplanationSet> {
+  return fetchJson<ExplanationSet>(getExplanationPath(item, locale));
+}
+
+function getExplanationPath(item: PoolCatalogItem, locale: Locale): string {
+  return item.explanationPaths[locale];
 }
 
 async function fetchJson<T>(path: string): Promise<T> {

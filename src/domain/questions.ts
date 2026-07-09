@@ -19,11 +19,13 @@ export function groupQuestionsByTopic(questions: Question[]): Record<string, Que
 
 export function getReviewedExplanation(
   explanations: Explanation[],
-  questionId: string
+  questionId: string,
+  includeDraft = false
 ): Explanation | undefined {
   return explanations.find(
     (explanation) =>
-      explanation.sourceQuestionId === questionId && explanation.reviewStatus === "reviewed"
+      explanation.sourceQuestionId === questionId &&
+      (explanation.reviewStatus === "reviewed" || includeDraft)
   );
 }
 

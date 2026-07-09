@@ -1,4 +1,4 @@
-import type { ChoiceKey, PracticeMode, ProgressSnapshot, QuestionProgress } from "./types";
+import type { ChoiceKey, PoolCatalogItem, PracticeMode, ProgressSnapshot, QuestionProgress } from "./types";
 import { isCorrectAnswer } from "./questions";
 import type { Question } from "./types";
 
@@ -28,6 +28,30 @@ export function setPracticeMode(progress: ProgressSnapshot, selectedMode: Practi
     ...progress,
     selectedMode,
     updatedAt: new Date().toISOString()
+  };
+}
+
+export function normalizeProgressForCatalog(
+  progress: ProgressSnapshot,
+  catalog: PoolCatalogItem[],
+  updatedAt = new Date().toISOString()
+): ProgressSnapshot {
+  const selectedPoolId = resolvePoolId(progress.selectedPoolId, catalog, true);
+  const examAttempts = progress.examAttempts.map((attempt) => ({
+    ...attempt,
+    poolId: resolvePoolId(attempt.poolId, catalog)
+  }));
+  const changed =
+    selectedPoolId !== progress.selectedPoolId ||
+    examAttempts.some((attempt, index) => attempt.poolId !== progress.examAttempts[index]?.poolId);
+
+  if (!changed) return progress;
+
+  return {
+    ...progress,
+    selectedPoolId,
+    examAttempts,
+    updatedAt
   };
 }
 
@@ -156,6 +180,19 @@ function maxTimestamp(left?: string, right?: string): string | undefined {
   if (!left) return right;
   if (!right) return left;
   return left > right ? left : right;
+}
+
+function resolvePoolId(poolId: string, catalog: PoolCatalogItem[], fallbackToFirst = false): string {
+  if (catalog.some((item) => item.id === poolId)) return poolId;
+
+  const withoutSampleSuffix = poolId.replace(/-sample$/, "");
+  const exactLegacyMatch = catalog.find((item) => item.id === withoutSampleSuffix);
+  if (exactLegacyMatch) return exactLegacyMatch.id;
+
+  const levelMatch = catalog.find((item) => poolId.startsWith(item.level));
+  if (levelMatch) return levelMatch.id;
+
+  return fallbackToFirst ? (catalog[0]?.id ?? poolId) : poolId;
 }
 
 function createQuestionProgress(questionId: string, updatedAt: string): QuestionProgress {

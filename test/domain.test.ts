@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ProgressSnapshot, Question, QuestionPool } from "../src/domain/types";
+import type { ExplanationSet, PoolCatalogItem, ProgressSnapshot, Question, QuestionPool } from "../src/domain/types";
 import { buildExamAttempt, scoreExam, selectExamQuestions } from "../src/domain/exam";
 import { isCorrectAnswer, validateQuestionPool } from "../src/domain/questions";
 import {
@@ -7,9 +7,11 @@ import {
   createInitialProgress,
   isMissedQuestion,
   mergeProgressSnapshots,
+  normalizeProgressForCatalog,
   recordAnswer,
   toggleFavorite
 } from "../src/domain/progress";
+import { validateCatalog, validateDataPair } from "../src/domain/validation";
 
 const questions: Question[] = [
   {
@@ -120,6 +122,84 @@ describe("progress", () => {
     expect(merged.questionProgress.T1A01.favorite).toBe(true);
     expect(merged.questionProgress.T1A01.attempts).toBe(2);
   });
+
+  it("migrates legacy sample pool ids to current catalog ids", () => {
+    const progress: ProgressSnapshot = {
+      ...createInitialProgress("technician-2026-sample"),
+      examAttempts: [
+        {
+          id: "exam-1",
+          poolId: "technician-2026-sample",
+          questionIds: ["T1A01"],
+          answers: {},
+          startedAt: "2026-06-27T00:00:00.000Z"
+        }
+      ]
+    };
+    const migrated = normalizeProgressForCatalog(
+      progress,
+      [catalogItem("technician-2026", "technician")],
+      "2026-06-28T00:00:00.000Z"
+    );
+
+    expect(migrated.selectedPoolId).toBe("technician-2026");
+    expect(migrated.examAttempts[0].poolId).toBe("technician-2026");
+    expect(migrated.updatedAt).toBe("2026-06-28T00:00:00.000Z");
+  });
+});
+
+describe("data validation", () => {
+  it("requires explanation paths for every supported locale", () => {
+    const item = catalogItem("technician-2026", "technician");
+    const incompleteItem = {
+      ...item,
+      explanationPaths: { "zh-CN": item.explanationPaths["zh-CN"] }
+    } as PoolCatalogItem;
+
+    expect(validateCatalog([item])).toEqual([]);
+    expect(validateCatalog([incompleteItem])).toContain("technician-2026: explanationPaths.en is required");
+  });
+
+  it("allows omitted distractor notes but rejects notes attached to the correct choice", () => {
+    const pool: QuestionPool = {
+      metadata: {
+        id: "technician",
+        level: "technician",
+        title: "Test",
+        effectiveFrom: "2026-07-01",
+        effectiveTo: "2030-06-30",
+        sourceUrl: "https://example.com",
+        errataVersion: "test",
+        importedAt: "2026-06-27T00:00:00.000Z",
+        license: "test",
+        isSample: true
+      },
+      questions
+    };
+    const explanations: ExplanationSet = {
+      poolId: "technician",
+      locale: "en",
+      generatedAt: "2026-06-27T00:00:00.000Z",
+      explanations: [
+        {
+          sourceQuestionId: "T1A01",
+          reviewStatus: "reviewed",
+          summary: "FCC regulates amateur radio.",
+          whyCorrect: "FCC is the regulator.",
+          whyOthersWrong: { B: "This should not be attached to the correct answer." },
+          terms: [{ term: "FCC", note: "Federal Communications Commission." }]
+        }
+      ]
+    };
+
+    expect(
+      validateDataPair(pool, {
+        ...explanations,
+        explanations: [{ ...explanations.explanations[0], whyOthersWrong: {} }]
+      })
+    ).toEqual([]);
+    expect(validateDataPair(pool, explanations)).toContain("T1A01: whyOthersWrong.B does not match an incorrect choice");
+  });
 });
 
 describe("exam", () => {
@@ -161,7 +241,10 @@ describe("exam", () => {
         license: "test",
         isSample: true,
         path: "/data/pools/test.json",
-        explanationPath: "/data/explanations/zh-CN/test.json",
+        explanationPaths: {
+          "zh-CN": "/data/explanations/zh-CN/test.json",
+          en: "/data/explanations/en/test.json"
+        },
         examQuestionCount: 35,
         passingScore: 26
       },
@@ -172,3 +255,25 @@ describe("exam", () => {
     expect(attempt.questionIds).toHaveLength(2);
   });
 });
+
+function catalogItem(id: string, level: "technician" | "general" | "extra"): PoolCatalogItem {
+  return {
+    id,
+    level,
+    title: "Test",
+    effectiveFrom: "2026-07-01",
+    effectiveTo: "2030-06-30",
+    sourceUrl: "https://example.com",
+    errataVersion: "test",
+    importedAt: "2026-06-27T00:00:00.000Z",
+    license: "test",
+    isSample: false,
+    path: "/data/pools/test.json",
+    explanationPaths: {
+      "zh-CN": "/data/explanations/zh-CN/test.json",
+      en: "/data/explanations/en/test.json"
+    },
+    examQuestionCount: 35,
+    passingScore: 26
+  };
+}
