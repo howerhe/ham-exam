@@ -22,12 +22,12 @@ for (const item of catalog) {
           reviewStatus: "draft",
           summary:
             locale === "zh-CN"
-              ? `${question.id} 需要按题干条件选择对应答案。`
-              : `${question.id} should be answered by matching the stem condition to the correct choice.`,
+              ? `[DRAFT] 请为 ${question.id} 人工撰写知识点摘要。`
+              : `[DRAFT] Write a concise concept summary for ${question.id}.`,
           whyCorrect:
             locale === "zh-CN"
-              ? `正确选项是 ${question.correct}；审核时应补充它和题干条件之间的具体对应关系。`
-              : `The correct choice is ${question.correct}; during review, add the specific link between this choice and the stem condition.`,
+              ? `[DRAFT] 请说明为什么选项 ${question.correct} 正确。`
+              : `[DRAFT] Explain why choice ${question.correct} is correct.`,
           whyOthersWrong: {},
           terms: [],
           memoryHint: ""

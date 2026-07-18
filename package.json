@@ -21,7 +21,6 @@
     "test:watch": "vitest",
     "data:validate": "node --import tsx tools/validate-data.ts",
     "data:check-explanations": "node --import tsx tools/check-explanations.ts",
-    "data:improve-explanations": "node --import tsx tools/improve-explanations.ts",
     "data:generate-explanations": "node --import tsx tools/generate-explanations.ts",
     "data:import-pool": "node --import tsx tools/import-pool.ts"
   },

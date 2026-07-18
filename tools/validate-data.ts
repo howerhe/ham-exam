@@ -21,7 +21,7 @@ for (const item of catalog) {
   const active = pool.questions.filter((question) => !question.withdrawn);
   if (active.length < item.examQuestionCount) {
     console.warn(
-      `${item.id}: only ${active.length} active sample questions are present; full NCVEC import should provide ${item.examQuestionCount}+ questions.`
+      `${item.id}: only ${active.length} active questions are present; the pool should provide at least ${item.examQuestionCount}.`
     );
   }
 }

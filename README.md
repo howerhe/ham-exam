@@ -35,9 +35,9 @@ Ham Exam is a lightweight, open-source, bilingual study app for U.S. amateur rad
 
 ## 当前数据状态 / Data Status
 
-仓库内置的是 sample data，便于开发和演示。正式使用前应从 NCVEC 当前题库页面导入完整题库，并核对 errata。
+仓库内置 Technician、General 和 Amateur Extra 的全部有效题目文本及中英文解析，但尚未包含题面引用的配套图示。正式使用前仍应核对题库有效期、NCVEC 当前版本和最新 errata。
 
-The repository ships with sample data for development and demonstration. Before real study use, import the full current pools from NCVEC and verify the latest errata.
+The repository includes all active Technician, General, and Amateur Extra question text with Chinese and English explanations, but not the figures referenced by some questions. Before studying, still verify each pool's effective dates, the current NCVEC release, and the latest errata.
 
 相关 NCVEC 页面：
 
@@ -91,13 +91,17 @@ npm run data:validate
 5. 更新 `public/data/catalog.json` 中的 `id`、有效期、errata、`isSample` 和路径。  
    Update `id`, effective dates, errata metadata, `isSample`, and paths in `public/data/catalog.json`.
 
-6. 生成或整理中英文解析草稿。解析按 locale 分文件存放，审核后将 `reviewStatus` 改为 `reviewed`。
-   Generate or edit Chinese and English explanation drafts. Explanations are stored in locale-specific files; mark them as `reviewed` after review.
+6. 生成中英文解析的结构草稿，再逐题人工撰写和审核。解析按 locale 分文件存放，完成审核后才将 `reviewStatus` 改为 `reviewed`。
+   Generate structural Chinese and English drafts, then write and review every explanation individually. Explanations are stored in locale-specific files; change `reviewStatus` to `reviewed` only after review.
 
 ```bash
 npm run data:generate-explanations
 npm run data:check-explanations
 ```
+
+`data:generate-explanations` 只会把带有 `[DRAFT]` 标记的结构草稿写入被 Git 忽略的 `tmp/explanation-drafts`，不会覆盖 `public/data` 中的正式解析。占位文字不是可发布的题解。
+
+`data:generate-explanations` writes `[DRAFT]`-marked structural scaffolds only to the Git-ignored `tmp/explanation-drafts` directory; it never overwrites production explanations under `public/data`. Placeholder text is not publishable content.
 
 解析文件应包含 `summary`、`whyCorrect`、`whyOthersWrong`、`terms` 和可选的 `memoryHint`。中文文件位于 `public/data/explanations/zh-CN`，英文文件位于 `public/data/explanations/en`，并由 `catalog.json` 的 `explanationPaths` 指向。当前 importer 期望输入已经是 normalized JSON；PDF/DOCX 原始抽取应作为单独的人工审核步骤。
 
@@ -135,9 +139,9 @@ Validate catalog, pool, and explanation files.
 npm run data:validate
 ```
 
-生成解析草稿到 `tmp/explanation-drafts`。
+生成未审核的解析结构草稿到 `tmp/explanation-drafts`；该命令不会修改正式数据。
 
-Generate explanation drafts under `tmp/explanation-drafts`.
+Generate unreviewed explanation scaffolds under `tmp/explanation-drafts`; this command does not modify production data.
 
 ```bash
 npm run data:generate-explanations
@@ -157,9 +161,9 @@ The importer expects normalized JSON with `metadata` and `questions`. PDF/DOCX e
 
 ## 解析审核 / Explanation Review
 
-AI 可以帮助生成解析草稿，但生产环境默认只展示 `reviewStatus: "reviewed"` 的解析。
+AI 可以辅助起草，但每道解析都需要人工核对；生产环境默认只展示 `reviewStatus: "reviewed"` 的解析。
 
-AI can help draft explanations, but production should only show explanations marked `reviewed`.
+AI can assist with drafts, but every explanation requires human review; production should only show explanations marked `reviewed`.
 
 审核时应检查：
 

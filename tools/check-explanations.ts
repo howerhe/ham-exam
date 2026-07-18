@@ -31,6 +31,9 @@ for (const item of catalog) {
       if (usesOldTemplateSummary(explanation.summary)) {
         errors.push(`${item.id}: ${explanations.locale} ${explanation.sourceQuestionId} still uses a generic template summary`);
       }
+      if (hasDraftMarker(explanation.summary) || hasDraftMarker(explanation.whyCorrect)) {
+        errors.push(`${item.id}: ${explanations.locale} ${explanation.sourceQuestionId} still contains draft placeholders`);
+      }
       if (explanation.terms.length === 0) {
         errors.push(`${item.id}: ${explanations.locale} ${explanation.sourceQuestionId} has no terms`);
       }
@@ -59,4 +62,8 @@ function formatDistractorStats(poolId: string, explanations: ExplanationSet): st
 
 function usesOldTemplateSummary(summary: string): boolean {
   return /^(This question is about|The point here is|For a stem like|这题考 |这题的重点是|看到 “)/.test(summary);
+}
+
+function hasDraftMarker(value: string): boolean {
+  return value.includes("[DRAFT]");
 }

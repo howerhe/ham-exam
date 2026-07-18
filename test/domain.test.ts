@@ -200,6 +200,42 @@ describe("data validation", () => {
     ).toEqual([]);
     expect(validateDataPair(pool, explanations)).toContain("T1A01: whyOthersWrong.B does not match an incorrect choice");
   });
+
+  it("rejects duplicate explanations and empty term or distractor text", () => {
+    const pool: QuestionPool = {
+      metadata: {
+        id: "technician",
+        level: "technician",
+        title: "Test",
+        effectiveFrom: "2026-07-01",
+        effectiveTo: "2030-06-30",
+        sourceUrl: "https://example.com",
+        errataVersion: "test",
+        importedAt: "2026-06-27T00:00:00.000Z",
+        license: "test",
+        isSample: true
+      },
+      questions: [questions[0]]
+    };
+    const explanation: ExplanationSet["explanations"][number] = {
+      sourceQuestionId: "T1A01",
+      reviewStatus: "reviewed",
+      summary: "FCC regulates amateur radio.",
+      whyCorrect: "FCC is the regulator.",
+      whyOthersWrong: { A: "" },
+      terms: [{ term: "", note: "Federal Communications Commission." }]
+    };
+    const errors = validateDataPair(pool, {
+      poolId: "technician",
+      locale: "en",
+      generatedAt: "2026-06-27T00:00:00.000Z",
+      explanations: [explanation, explanation]
+    });
+
+    expect(errors).toContain("T1A01: duplicate explanation");
+    expect(errors).toContain("T1A01: term name is empty");
+    expect(errors).toContain("T1A01: whyOthersWrong.A is empty");
+  });
 });
 
 describe("exam", () => {

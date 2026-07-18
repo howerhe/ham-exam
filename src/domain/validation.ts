@@ -36,6 +36,7 @@ export function validateDataPair(pool: QuestionPool, explanations: ExplanationSe
   const activeQuestions = pool.questions.filter((question) => !question.withdrawn);
   const activeQuestionIds = new Set(activeQuestions.map((q) => q.id));
   const questionsById = new Map(activeQuestions.map((question) => [question.id, question]));
+  const seenExplanationIds = new Set<string>();
   if (pool.metadata.id !== explanations.poolId) {
     errors.push(`${pool.metadata.id}: explanation poolId does not match`);
   }
@@ -45,6 +46,10 @@ export function validateDataPair(pool: QuestionPool, explanations: ExplanationSe
 
   for (const explanation of explanations.explanations) {
     const question = questionsById.get(explanation.sourceQuestionId);
+    if (seenExplanationIds.has(explanation.sourceQuestionId)) {
+      errors.push(`${explanation.sourceQuestionId}: duplicate explanation`);
+    }
+    seenExplanationIds.add(explanation.sourceQuestionId);
     if (!activeQuestionIds.has(explanation.sourceQuestionId)) {
       errors.push(`${explanation.sourceQuestionId}: explanation does not match an active question`);
     }
@@ -55,6 +60,9 @@ export function validateDataPair(pool: QuestionPool, explanations: ExplanationSe
       errors.push(`${explanation.sourceQuestionId}: whyCorrect is empty`);
     }
     for (const term of explanation.terms) {
+      if (!term.term.trim()) {
+        errors.push(`${explanation.sourceQuestionId}: term name is empty`);
+      }
       if (explanations.locale !== "en" && !term.translation?.trim()) {
         errors.push(`${explanation.sourceQuestionId}: ${term.term} translation is empty`);
       }
@@ -66,9 +74,12 @@ export function validateDataPair(pool: QuestionPool, explanations: ExplanationSe
       const wrongChoiceKeys = new Set(
         question.choices.filter((choice) => choice.key !== question.correct).map((choice) => choice.key)
       );
-      for (const choiceKey of Object.keys(explanation.whyOthersWrong)) {
+      for (const [choiceKey, note] of Object.entries(explanation.whyOthersWrong)) {
         if (!wrongChoiceKeys.has(choiceKey as ChoiceKey)) {
           errors.push(`${explanation.sourceQuestionId}: whyOthersWrong.${choiceKey} does not match an incorrect choice`);
+        }
+        if (!note.trim()) {
+          errors.push(`${explanation.sourceQuestionId}: whyOthersWrong.${choiceKey} is empty`);
         }
       }
     }
